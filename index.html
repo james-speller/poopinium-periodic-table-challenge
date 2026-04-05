@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Periodic Trainer (Phaser)</title>
+    <style>
+      html, body { margin: 0; padding: 0; background: #0b0f1a; height: 100%; }
+      #game { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+      canvas { display: block; }
+      #fallback { color: #fff; font-family: system-ui, Arial; padding: 16px; max-width: 720px; }
+      #fallback code { color: #9ec1ff; }
+    </style>
+  </head>
+  <body>
+    <div id="game">
+      <div id="fallback">
+        If you can see this text, the game hasn’t started yet.<br/>
+        Open DevTools → Console and look for errors.<br/>
+        Make sure <code>phaser.min.js</code> and <code>main.js</code> load (DevTools → Network).
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+    <script>
+      // If Phaser fails to load, show a clear message on screen.
+      if (typeof Phaser === "undefined") {
+        document.getElementById("fallback").innerHTML =
+          "Phaser failed to load. This is usually a blocked CDN, no internet, or an extension blocking jsdelivr.<br/>" +
+          "Try disabling ad/script blockers, or download Phaser locally.";
+      }
+    </script>
+    <script src="./main.js"></script>
+  </body>
+</html>
